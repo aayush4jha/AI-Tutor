@@ -1,0 +1,14 @@
+[project]
+name = "gurukul-tts"
+version = "0.1.0"
+description = "Local neural narration for GURUKUL lectures (runs the open-weight Veena model with MLX on Apple Silicon)."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "mlx>=0.22",
+  "mlx-lm>=0.21",
+  "snac>=1.2",
+  "torch>=2.4",
+  "numpy",
+  "soundfile",
+  "huggingface_hub>=0.26",
+]

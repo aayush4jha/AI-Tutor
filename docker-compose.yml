@@ -1,0 +1,19 @@
+# Optional: a production-like PostgreSQL for local development.
+# Set DATABASE_URL=postgres://gurukul:gurukul@localhost:5432/gurukul in .env to use it.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: gurukul
+      POSTGRES_PASSWORD: gurukul
+      POSTGRES_DB: gurukul
+    ports:
+      - "5432:5432"
+    volumes:
+      - gurukul-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gurukul"]
+      interval: 5s
+      retries: 10
+volumes:
+  gurukul-pg:
